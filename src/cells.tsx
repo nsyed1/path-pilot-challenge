@@ -1,13 +1,17 @@
-interface JobCellProps {
+// Rich card components for rendering structured job and course results
+// returned by the assistant's function calls.
+
+export interface JobCellProps {
   title: string
   company: string
   location: string
   companyLogo?: string
   fitScore?: string
   url?: string
+  skills?: string[]
 }
 
-interface CourseCellProps {
+export interface CourseCellProps {
   title: string
   provider: string
   level: string
@@ -17,6 +21,7 @@ interface CourseCellProps {
   url?: string
 }
 
+// Reusable label/value row used by both JobCell and CourseCell
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="cell-field">
@@ -26,6 +31,7 @@ function Field({ label, value }: { label: string; value: string }) {
   )
 }
 
+// Displays company/course logo, falling back to first-letter avatar when no image URL is provided
 function Logo({
   src,
   alt,
@@ -47,6 +53,7 @@ export function JobCell({
   companyLogo,
   fitScore,
   url,
+  skills,
 }: JobCellProps) {
   return (
     <div className="desktop-cell">
@@ -61,6 +68,16 @@ export function JobCell({
         <a className="cell-link" href={url} target="_blank" rel="noreferrer">
           Open job
         </a>
+      ) : null}
+      {skills && skills.length > 0 ? (
+        <div className="cell-skills">
+          <span className="cell-label">Skills</span>
+          <div className="cell-skill-tags">
+            {skills.map((skill) => (
+              <span key={skill} className="cell-skill-tag">{skill}</span>
+            ))}
+          </div>
+        </div>
       ) : null}
     </div>
   )

@@ -212,6 +212,28 @@ button:disabled {
   white-space: nowrap;
 }
 
+/* additional styles for job skills */
+.cell-skills {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cell-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cell-skill-tag {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #334155;
+}
+
 @media (max-width: 640px) {
   .composer {
     grid-template-columns: 1fr;
